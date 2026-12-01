@@ -1,0 +1,98 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}پروفایل من | GameHub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'accounts/css/profile.css' %}">
+<link rel="stylesheet" href="{% static 'accounts/css/account-responsive.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="profile-section">
+    <div class="profile-container">
+
+        <header class="profile-header">
+            <div>
+                <span class="profile-eyebrow">GAMEHUB ACCOUNT</span>
+                <h1>پروفایل من</h1>
+                <p>به فضای شخصی خودت در GameHub خوش آمدی.</p>
+            </div>
+
+            <div class="profile-avatar">
+                {{ user.first_name|default:user.email|slice:":1"|upper }}
+            </div>
+        </header>
+
+        <div class="profile-card">
+
+            <div class="profile-card-heading">
+                <h2>اطلاعات حساب کاربری</h2>
+
+                <span class="profile-status">
+                    {% if user.is_active %}
+                        حساب فعال
+                    {% else %}
+                        حساب غیرفعال
+                    {% endif %}
+                </span>
+            </div>
+
+            <div class="profile-info-grid">
+
+                <div class="profile-info-item">
+                    <span>نام</span>
+                    <strong>{{ user.first_name|default:"ثبت نشده" }}</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>نام خانوادگی</span>
+                    <strong>{{ user.last_name|default:"ثبت نشده" }}</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>ایمیل</span>
+                    <strong dir="ltr">{{ user.email }}</strong>
+                </div>
+
+                <div class="profile-info-item">
+                    <span>تاریخ عضویت</span>
+                    <strong>{{ user.date_joined|date:"Y/m/d" }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="profile-actions">
+
+            <a href="{% url 'accounts:edit_profile' %}"
+               class="profile-action">
+                <span>ویرایش اطلاعات شخصی</span>
+                <span>←</span>
+            </a>
+
+            <a href="{% url 'accounts:password_change' %}"
+               class="profile-action">
+                <span>تغییر رمز عبور</span>
+                <span>←</span>
+            </a>
+
+            <form method="post"
+                  action="{% url 'accounts:logout' %}"
+                  class="profile-logout-form">
+                {% csrf_token %}
+
+                <button type="submit" class="profile-logout">
+                    خروج از حساب کاربری
+                </button>
+            </form>
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

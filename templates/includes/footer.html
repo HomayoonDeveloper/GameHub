@@ -1,0 +1,43 @@
+
+<footer class="footer">
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-about">
+                <a href="{% url 'core:home' %}" class="navbar-brand">
+                    🎮 Game<span>Hub</span>
+                </a>
+
+                <p class="footer-description mt-4">
+                    GameHub پلتفرمی برای دسترسی آسان به خدمات،
+                    فروشگاه‌ها و دنیای گیمینگ ایران است.
+                </p>
+            </div>
+
+            <div>
+                <h3 class="footer-title">دسترسی سریع</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'core:home' %}">صفحه اصلی</a></li>
+                    <li><a href="{% url 'core:about' %}">درباره ما</a></li>
+                    <li><a href="{% url 'core:faq' %}">سوالات متداول</a></li>
+                    <li><a href="{% url 'core:contact' %}">تماس با ما</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="footer-title">قوانین</h3>
+                <ul class="footer-links">
+                    <li><a href="{% url 'core:privacy' %}">حریم خصوصی</a></li>
+                    <li><a href="{% url 'core:terms' %}">قوانین و مقررات</a></li>
+                </ul>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © {% now "Y" %} GameHub — تمامی حقوق محفوظ است.
+        </div>
+
+    </div>
+</footer>

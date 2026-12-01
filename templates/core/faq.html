@@ -1,0 +1,32 @@
+
+{% extends "base.html" %}
+
+{% block title %}
+    {{ page_title }}
+{% endblock %}
+
+{% block content %}
+
+<section>
+
+    <h1>سؤالات متداول</h1>
+
+    {% for item in faq_items %}
+
+        <article>
+
+            <h2>{{ item.question }}</h2>
+
+            <p>{{ item.answer }}</p>
+
+        </article>
+
+    {% empty %}
+
+        <p>سؤالی برای نمایش وجود ندارد.</p>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

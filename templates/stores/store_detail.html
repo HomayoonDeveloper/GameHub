@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'stores/css/stores.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="store-page">
+    <div class="store-container">
+
+        <div class="store-profile">
+
+            <div class="store-profile-header">
+
+                {% if store.logo %}
+                    <img src="{{ store.logo.url }}"
+                         alt="{{ store.name }}"
+                         class="store-profile-logo">
+                {% else %}
+                    <div class="store-profile-placeholder">
+                        GH
+                    </div>
+                {% endif %}
+
+                <div>
+                    <span class="store-eyebrow">GAMEHUB STORE</span>
+                    <h1>{{ store.name }}</h1>
+                    <span class="store-status status-{{ store.status }}">
+                        {{ store.get_status_display }}
+                    </span>
+                </div>
+
+            </div>
+
+            {% if store.description %}
+                <div class="store-profile-section">
+                    <h2>درباره فروشگاه</h2>
+                    <p>{{ store.description|linebreaksbr }}</p>
+                </div>
+            {% endif %}
+
+            <div class="store-profile-section">
+                <h2>اطلاعات تماس</h2>
+
+                {% if store.contact_email %}
+                    <p>
+                        ایمیل:
+                        <a href="mailto:{{ store.contact_email }}">
+                            {{ store.contact_email }}
+                        </a>
+                    </p>
+                {% endif %}
+
+                {% if store.phone %}
+                    <p>
+                        تلفن:
+                        <a href="tel:{{ store.phone }}">
+                            {{ store.phone }}
+                        </a>
+                    </p>
+                {% endif %}
+
+                {% if store.website %}
+                    <p>
+                        وب‌سایت:
+                        <a href="{{ store.website }}"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            {{ store.website }}
+                        </a>
+                    </p>
+                {% endif %}
+            </div>
+
+            <div class="store-profile-section">
+                <h2>موقعیت مکانی</h2>
+
+                <p>
+                    {{ store.province }}
+                    {% if store.city %}
+                        - {{ store.city }}
+                    {% endif %}
+                </p>
+
+                {% if store.address %}
+                    <p>{{ store.address|linebreaksbr }}</p>
+                {% endif %}
+            </div>
+
+            {% if request.user.pk == store.owner_id %}
+                <a href="{% url 'stores:edit' store.slug %}"
+                   class="store-submit">
+                    ویرایش اطلاعات فروشگاه
+                </a>
+            {% endif %}
+
+        </div>
+
+    </div>
+</section>
+{% endblock %}

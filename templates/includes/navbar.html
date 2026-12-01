@@ -1,0 +1,85 @@
+
+<nav class="navbar">
+    <div class="container navbar-inner">
+
+        <!-- Brand -->
+        <a href="{% url 'core:home' %}" class="navbar-brand">
+            <span>🎮</span>
+            Game<span>Hub</span>
+        </a>
+
+        <!-- Mobile Toggle -->
+        <button
+            type="button"
+            class="navbar-toggle"
+            id="navbarToggle"
+            aria-label="باز کردن منو"
+            aria-expanded="false"
+            aria-controls="navbarLinks"
+        >
+            ☰
+        </button>
+
+        <!-- Navigation Links -->
+        <div class="navbar-links" id="navbarLinks">
+
+            <a href="{% url 'core:home' %}" class="navbar-link">
+                خانه
+            </a>
+
+             <a href="{% url 'stores:my_stores' %}" class="navbar-link">
+                 فروشگاه‌های من
+            </a>
+
+            <a href="#" class="navbar-link">
+                خدمات گیمینگ
+            </a>
+
+            <a href="{% url 'core:about' %}" class="navbar-link">
+                درباره ما
+            </a>
+
+            <a href="{% url 'core:contact' %}" class="navbar-link">
+                تماس
+            </a>
+
+        </div>
+
+        <!-- User Actions -->
+        <div class="navbar-actions">
+
+            {% if user.is_authenticated %}
+
+                <a href="{% url 'accounts:profile' %}"
+                   class="btn btn-outline">
+                    پروفایل من
+                </a>
+
+                <form method="post"
+                      action="{% url 'accounts:logout' %}"
+                      class="navbar-logout-form">
+                    {% csrf_token %}
+
+                    <button type="submit" class="btn btn-primary">
+                        خروج
+                    </button>
+                </form>
+
+            {% else %}
+
+                <a href="{% url 'accounts:login' %}"
+                   class="btn btn-outline">
+                    ورود
+                </a>
+
+                <a href="{% url 'accounts:register' %}"
+                   class="btn btn-primary">
+                    ثبت‌نام
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+</nav>

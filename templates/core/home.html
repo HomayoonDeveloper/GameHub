@@ -1,0 +1,157 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}GameHub | دنیای گیمینگ ایران{% endblock %}
+
+{% block meta_description %}
+GameHub، پلتفرم خدمات گیمینگ، فروشگاه‌ها و سرویس‌های بازی در ایران.
+{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'core/css/home.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+    <div class="container hero-grid">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                <span>●</span>
+                دنیای گیمینگ، یکجا
+            </div>
+
+            <h1 class="hero-title">
+                دنیای بازی‌ها
+                <br>
+                <span>از اینجا شروع می‌شود</span>
+            </h1>
+
+            <p class="hero-description">
+                فروشگاه‌های معتبر، خدمات گیمینگ و دنیای گیمرها.
+                همه چیزهایی که برای تجربه بهتر بازی نیاز داری،
+                در GameHub پیدا کن.
+            </p>
+
+            <div class="hero-actions">
+                <a href="#" class="btn btn-primary">
+                    شروع ماجراجویی
+                </a>
+
+                <a href="#features" class="btn btn-outline">
+                    آشنایی با GameHub
+                </a>
+            </div>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="hero-visual-card">
+                <div class="hero-visual-icon">🎮</div>
+
+                <h2 class="hero-visual-title">
+                    Level Up Your Gaming
+                </h2>
+
+                <p class="hero-visual-text">
+                    Your Gaming World Starts Here
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="container">
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <div class="stat-number">Gaming</div>
+            <div class="stat-label">دنیای گیمینگ</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">Services</div>
+            <div class="stat-label">خدمات تخصصی</div>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-number">Community</div>
+            <div class="stat-label">جامعه گیمرها</div>
+        </div>
+
+    </div>
+</section>
+
+<section class="section" id="features">
+    <div class="container">
+
+        <div class="section-header">
+            <h2 class="section-title">
+                چرا <span class="text-primary">GameHub</span>؟
+            </h2>
+
+            <p class="section-description">
+                تجربه‌ای متفاوت از دسترسی به خدمات گیمینگ.
+            </p>
+        </div>
+
+        <div class="feature-grid">
+
+            <div class="card">
+                <div class="feature-icon">🛒</div>
+                <h3 class="feature-title">فروشگاه‌های گیمینگ</h3>
+                <p class="feature-description">
+                    دسترسی به فروشگاه‌ها و عرضه‌کنندگان خدمات گیمینگ.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">خدمات تخصصی</h3>
+                <p class="feature-description">
+                    پیدا کردن سرویس‌های مورد نیاز برای بازی‌های مختلف.
+                </p>
+            </div>
+
+            <div class="card">
+                <div class="feature-icon">🛡️</div>
+                <h3 class="feature-title">تجربه مطمئن‌تر</h3>
+                <p class="feature-description">
+                    امکان بررسی اطلاعات و اعتبار ارائه‌دهندگان خدمات.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="cta-section">
+
+            <h2 class="section-title">
+                آماده‌ای وارد دنیای GameHub بشی؟
+            </h2>
+
+            <p class="section-description mb-4">
+                ماجراجویی گیمینگ تو از اینجا شروع می‌شود.
+            </p>
+
+            <a href="{% url 'core:about' %}" class="btn btn-primary">
+                بیشتر درباره ما
+            </a>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'core/js/home.js' %}" defer></script>
+{% endblock %}

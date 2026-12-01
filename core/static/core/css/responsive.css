@@ -1,0 +1,111 @@
+
+/* =========================================
+   GameHub - Responsive Design
+========================================= */
+
+@media (max-width: 900px) {
+    .navbar-links {
+        gap: 16px;
+    }
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-about {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    :root {
+        --navbar-height: 68px;
+    }
+
+    .navbar-toggle {
+        display: block;
+    }
+
+    .navbar-links {
+        display: none;
+        position: absolute;
+        top: var(--navbar-height);
+        right: 0;
+        left: 0;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--color-surface);
+        border-bottom: 1px solid var(--color-border);
+        padding: 12px 20px;
+    }
+
+    .navbar-links.open {
+        display: flex;
+    }
+
+    .navbar-link {
+        padding: 12px;
+        border-radius: var(--radius-md);
+    }
+
+    .navbar-link:hover {
+        background: var(--color-card);
+    }
+
+    .navbar-actions .btn {
+        padding: 9px 14px;
+        font-size: 12px;
+    }
+
+    .section {
+        padding: 55px 0;
+    }
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-about {
+        grid-column: auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: min(100% - 28px, var(--container-width));
+    }
+
+    .navbar-brand {
+        font-size: 18px;
+    }
+
+    .navbar-actions {
+        gap: 6px;
+    }
+
+    .navbar-actions .btn {
+        padding: 8px 10px;
+    }
+
+    .page-header {
+        padding: 50px 0 30px;
+    }
+
+    .card {
+        padding: 18px;
+    }
+}

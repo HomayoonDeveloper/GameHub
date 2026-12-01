@@ -1,0 +1,449 @@
+
+/* =====================================
+   GameHub - Stores Styles
+===================================== */
+
+.store-page {
+    min-height: 70vh;
+    padding: 60px 20px;
+    direction: rtl;
+    background-color: #0b1120;
+    color: #f8fafc;
+}
+
+.store-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* =====================================
+   Page Heading
+===================================== */
+
+.store-heading {
+    margin-bottom: 32px;
+}
+
+.store-eyebrow {
+    display: inline-block;
+    color: #a78bfa;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+}
+
+.store-heading h1 {
+    font-size: clamp(25px, 4vw, 34px);
+    margin: 0 0 12px;
+    color: #f8fafc;
+}
+
+.store-heading p {
+    color: #94a3b8;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* =====================================
+   Form Container
+===================================== */
+
+.store-form,
+.store-profile {
+    background-color: #151923;
+    border: 1px solid #293244;
+    border-radius: 18px;
+    padding: 30px;
+}
+
+.form-section {
+    padding-bottom: 28px;
+    margin-bottom: 28px;
+    border-bottom: 1px solid #293244;
+}
+
+.form-section h2,
+.store-profile-section h2 {
+    font-size: 19px;
+    margin: 0 0 22px;
+    color: #f8fafc;
+}
+
+/* =====================================
+   Form Fields
+===================================== */
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 20px;
+}
+
+.form-field label {
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.store-input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 48px;
+    padding: 12px 14px;
+    color: #f8fafc;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.store-input:focus {
+    border-color: #8b5cf6;
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.15);
+}
+
+textarea.store-input {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.8;
+}
+
+.store-file-input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px dashed #64748b;
+    border-radius: 10px;
+    color: #cbd5e1;
+    background-color: #0f172a;
+}
+
+.form-field small {
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.form-field ul.errorlist,
+.form-errors ul {
+    margin: 0;
+    padding-right: 18px;
+    color: #f87171;
+    font-size: 13px;
+}
+
+/* =====================================
+   Form Grid
+===================================== */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* =====================================
+   Logo Preview
+===================================== */
+
+.current-logo {
+    margin-bottom: 10px;
+}
+
+.logo-preview {
+    width: 110px;
+    height: 110px;
+    object-fit: cover;
+    border-radius: 15px;
+    border: 1px solid #334155;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =====================================
+   Buttons
+===================================== */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.store-submit,
+.store-cancel {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 24px;
+    border: 0;
+    border-radius: 10px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+.store-submit {
+    color: #ffffff;
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+}
+
+.store-cancel {
+    color: #e2e8f0;
+    background-color: #334155;
+}
+
+.store-submit:hover,
+.store-cancel:hover {
+    transform: translateY(-2px);
+    opacity: 0.9;
+}
+
+/* =====================================
+   Store List
+===================================== */
+
+.store-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.store-list {
+    display: grid;
+    gap: 16px;
+}
+
+.store-card {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 20px;
+    background-color: #151923;
+    border: 1px solid #293244;
+    border-radius: 15px;
+}
+
+.store-card-logo img,
+.store-card-logo span {
+    width: 65px;
+    height: 65px;
+    border-radius: 13px;
+    object-fit: cover;
+}
+
+.store-card-logo span {
+    display: grid;
+    place-items: center;
+    background-color: #312e81;
+    color: #ffffff;
+    font-weight: 800;
+}
+
+.store-card-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.store-card-content h2 {
+    margin: 0 0 7px;
+    color: #f8fafc;
+    font-size: 17px;
+}
+
+.store-card-content p {
+    color: #94a3b8;
+    margin: 0 0 9px;
+    font-size: 13px;
+}
+
+.store-card-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.store-card-actions a {
+    color: #a78bfa;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.store-card-actions a:hover {
+    color: #c4b5fd;
+}
+
+/* =====================================
+   Store Status
+===================================== */
+
+.store-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background-color: #422006;
+    color: #fbbf24;
+}
+
+.status-approved {
+    background-color: #064e3b;
+    color: #6ee7b7;
+}
+
+.status-rejected,
+.status-suspended {
+    background-color: #450a0a;
+    color: #fca5a5;
+}
+
+.status-draft {
+    background-color: #334155;
+    color: #e2e8f0;
+}
+
+/* =====================================
+   Empty State
+===================================== */
+
+.store-empty {
+    padding: 50px 20px;
+    text-align: center;
+    background-color: #151923;
+    border: 1px dashed #475569;
+    border-radius: 16px;
+}
+
+.store-empty h2 {
+    color: #f8fafc;
+}
+
+.store-empty p {
+    color: #94a3b8;
+    line-height: 1.9;
+    margin-bottom: 24px;
+}
+
+/* =====================================
+   Store Detail
+===================================== */
+
+.store-profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+}
+
+.store-profile-header h1 {
+    color: #f8fafc;
+    margin: 0 0 12px;
+}
+
+.store-profile-logo,
+.store-profile-placeholder {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.store-profile-placeholder {
+    display: grid;
+    place-items: center;
+    background-color: #312e81;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.store-profile-section {
+    padding: 25px 0;
+    border-top: 1px solid #293244;
+}
+
+.store-profile-section p {
+    color: #cbd5e1;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.store-profile-section a {
+    color: #a78bfa;
+    text-decoration: none;
+}
+
+.store-profile-section a:hover {
+    color: #c4b5fd;
+}
+
+/* =====================================
+   Responsive Design
+===================================== */
+
+@media (max-width: 650px) {
+
+    .store-page {
+        padding: 35px 14px;
+    }
+
+    .store-form,
+    .store-profile {
+        padding: 20px 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .store-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .store-card {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .store-card-actions {
+        width: 100%;
+        padding-top: 12px;
+        border-top: 1px solid #293244;
+    }
+
+    .store-profile-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions a,
+    .form-actions button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}

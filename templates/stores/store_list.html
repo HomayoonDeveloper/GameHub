@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'stores/css/stores.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="store-page">
+    <div class="store-container">
+
+        <div class="store-heading store-list-heading">
+            <div>
+                <span class="store-eyebrow">MY STORES</span>
+                <h1>فروشگاه‌های من</h1>
+                <p>مدیریت فروشگاه‌ها و اطلاعات آن‌ها</p>
+            </div>
+
+            <a href="{% url 'stores:create' %}"
+               class="store-submit">
+                + ثبت فروشگاه جدید
+            </a>
+        </div>
+
+        {% if stores %}
+            <div class="store-list">
+
+                {% for store in stores %}
+                    <article class="store-card">
+
+                        <div class="store-card-logo">
+                            {% if store.logo %}
+                                <img src="{{ store.logo.url }}"
+                                     alt="{{ store.name }}">
+                            {% else %}
+                                <span>GH</span>
+                            {% endif %}
+                        </div>
+
+                        <div class="store-card-content">
+                            <h2>{{ store.name }}</h2>
+
+                            <p>
+                                {{ store.city|default:"موقعیت ثبت نشده" }}
+                            </p>
+
+                            <span class="store-status status-{{ store.status }}">
+                                {{ store.get_status_display }}
+                            </span>
+                        </div>
+
+                        <div class="store-card-actions">
+
+                            <a href="{% url 'stores:detail' store.slug %}">
+                                مشاهده
+                            </a>
+
+                            <a href="{% url 'stores:edit' store.slug %}">
+                                ویرایش
+                            </a>
+
+                        </div>
+
+                    </article>
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <div class="store-empty">
+                <h2>هنوز فروشگاهی ثبت نکرده‌اید</h2>
+                <p>
+                    اولین فروشگاه خود را ایجاد کنید و
+                    برای ارائه خدمات آماده شوید.
+                </p>
+
+                <a href="{% url 'stores:create' %}"
+                   class="store-submit">
+                    ثبت اولین فروشگاه
+                </a>
+            </div>
+
+        {% endif %}
+
+    </div>
+</section>
+{% endblock %}

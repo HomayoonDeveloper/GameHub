@@ -1,0 +1,30 @@
+
+/* =========================================
+   GAMEHUB ACCOUNT - RESPONSIVE FIXES
+========================================= */
+
+@media (max-width: 768px) {
+    .profile-container {
+        max-width: 100%;
+    }
+
+    .profile-info-item {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 400px) {
+    .profile-header {
+        flex-direction: column-reverse;
+        align-items: flex-start;
+    }
+
+    .profile-card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .profile-info-item strong {
+        font-size: 14px;
+    }
+}

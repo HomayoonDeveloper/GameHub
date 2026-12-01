@@ -1,0 +1,17 @@
+
+{% if messages %}
+<div class="messages-wrapper">
+    {% for message in messages %}
+        <div class="alert
+            {% if message.tags == 'success' %}
+                alert-success
+            {% elif message.tags == 'error' %}
+                alert-error
+            {% elif message.tags == 'warning' %}
+                alert-warning
+            {% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
